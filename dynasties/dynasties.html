@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynasties & Power — Glimpses of the Past</title>
+
+    <!-- Google Fonts — shared with main project + trail project -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Lora:wght@400;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+        /* ══════════════════════════════════════════
+           TRAIL PROJECT BASE (from style.css)
+        ══════════════════════════════════════════ */
+        :root {
+            --bg:           #0a0805;
+            --bg2:          #1a1410;
+            --card:         #1f1a15;
+            --border-t:     #3a3028;
+            --gold:         #d4a574;
+            --gold-light:   #e8b88a;
+            --gold-dark:    #a0795a;
+            --text:         #f5efe0;
+            --text-secondary: #d4c4a8;
+            --white:        #ffffff;
+            /* main project vars — kept for nav compatibility */
+            --ivory:        #F5ECD7;
+            --parchment:    #DEC99A;
+            --brown-deep:   #1A0E05;
+            --glow:         rgba(201,168,76,0.32);
+            --border:       rgba(201,168,76,0.18);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            background: linear-gradient(135deg, #0a0805 0%, #1a1410 100%);
+            color: var(--text);
+            font: 16px/1.8 'Lora', serif;
+            letter-spacing: 0.5px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Noise texture (from main project) */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            background-size: 200px;
+            pointer-events: none; z-index: 1000; opacity: 0.35;
+        }
+
+        /* ── CURTAIN (main project transition) ── */
+        .curtain {
+            position: fixed; inset: 0;
+            background: var(--brown-deep);
+            z-index: 9999; pointer-events: none;
+        }
+
+        /* ══ MAIN PROJECT HEADER / NAV ══ */
+        .site-header {
+            position: relative;
+            height: 280px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; overflow: hidden;
+        }
+
+        .site-header .header-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(10,8,5,0.55), rgba(10,8,5,0.75)),
+                url("Background.png");
+            background-size: cover; background-position: center;
+            filter: sepia(25%) contrast(1.05);
+            transform: scale(1.04); transition: transform 10s ease;
+        }
+        .site-header:hover .header-bg { transform: scale(1.0); }
+
+        .site-header::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, #0a0805);
+            z-index: 2;
+        }
+
+        .header-content {
+            position: relative; z-index: 3; opacity: 0;
+        }
+
+        .site-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: var(--ivory); letter-spacing: 7px;
+            text-shadow: 0 0 50px var(--glow), 0 2px 10px rgba(0,0,0,0.95);
+        }
+        .site-title span { color: var(--gold-light); }
+
+        .header-rule {
+            width: 180px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 14px auto;
+        }
+
+        .site-nav {
+            display: flex; justify-content: center;
+            align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+
+        .site-nav a {
+            font-family: 'Cinzel', serif; font-size: 0.68rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--parchment); text-decoration: none;
+            padding: 6px 14px; border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .site-nav a:hover, .site-nav a.active {
+            color: var(--gold-light); border-color: var(--border); letter-spacing: 4px;
+        }
+        .nav-dot {
+            width: 3px; height: 3px; border-radius: 50%;
+            background: var(--gold-dark); opacity: 0.5;
+        }
+
+        /* ══ PAGE HERO BAND ══ */
+        .page-hero {
+            padding: 80px 20px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10,8,5,0.5) 0%, rgba(26,20,16,0.7) 100%);
+            position: relative; overflow: hidden;
+            opacity: 0;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: 50%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(212,165,116,0.12) 0%, transparent 70%);
+            transform: translateX(-50%);
+            animation: heroGlow 8s ease-in-out infinite;
+        }
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            50%       { opacity: 1;   transform: translateX(-50%) scale(1.1); }
+        }
+        .page-hero h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.4rem, 4vw, 2.6rem);
+            color: var(--white); letter-spacing: 5px;
+            margin-bottom: 18px; position: relative; z-index: 2;
+            text-shadow: 0 0 40px rgba(212,165,116,0.3);
+        }
+        .page-hero p {
+            max-width: 660px; margin: auto;
+            font-size: 1rem; color: var(--text-secondary);
+            font-style: italic; position: relative; z-index: 2;
+        }
+
+        /* ══ KINGDOM CARDS HUB ══ */
+        .hub {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1300px; margin: 60px auto;
+            padding: 0 30px;
+            opacity: 0;
+        }
+
+        .kingdom-card {
+            display: flex; flex-direction: column;
+            min-height: 500px;
+            background: rgba(31, 26, 21, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 165, 116, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .kingdom-card::after {
+            content: '';
+            position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+            transition: left 0.8s;
+        }
+        .kingdom-card:hover::after { left: 100%; }
+        .kingdom-card:hover {
+            border-color: rgba(212, 165, 116, 0.5);
+            background: rgba(31, 26, 21, 0.7);
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(212, 165, 116, 0.2);
+        }
+
+        /* Gold top-sweep on hover */
+        .kingdom-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.5s ease; z-index: 3;
+        }
+        .kingdom-card:hover::before { transform: scaleX(1); }
+
+        /* Card image area */
+        .kingdom-card-image {
+            width: 100%; height: 240px;
+            overflow: hidden; flex-shrink: 0;
+            cursor: zoom-in; position: relative;
+        }
+        .kingdom-card-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+        }
+        .kingdom-card:hover .kingdom-card-image img {
+            transform: scale(1.12) rotate(1deg);
+            filter: brightness(1.1);
+        }
+        .kingdom-card-image span {
+            font-size: 4rem; color: var(--gold); font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212,165,116,0.15), rgba(160,121,90,0.08));
+        }
+
+        /* Card content */
+        .kingdom-content {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 28px;
+            position: relative; z-index: 2;
+        }
+
+        .kingdom-emoji {
+            font-size: 3rem; margin-bottom: 14px; display: inline-block;
+            animation: emojiFloat 3.5s ease-in-out infinite;
+        }
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50%       { transform: translateY(-10px) scale(1.05); }
+        }
+        .kingdom-card:hover .kingdom-emoji { animation: none; transform: scale(1.4) rotate(10deg); }
+
+        .kingdom-card h3 {
+            font-family: 'Cinzel', serif; font-size: 1.4rem;
+            letter-spacing: 2px; color: var(--white);
+            margin-bottom: 8px; text-transform: uppercase; font-weight: 700;
+        }
+        .kingdom-period {
+            font-size: 12px; color: var(--gold); letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 14px;
+            font-family: 'Cinzel', serif; font-weight: 700;
+        }
+        .kingdom-desc {
+            font-size: 13px; color: var(--text-secondary);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .kingdom-action {
+            display: inline-block; padding: 11px 24px;
+            background: rgba(212,165,116,0.15);
+            border: 1px solid var(--gold); color: var(--gold);
+            font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+            font-family: 'Poppins', sans-serif; font-weight: 700;
+            border-radius: 6px; transition: all 0.4s ease;
+            opacity: 0; transform: translateY(8px); cursor: pointer;
+        }
+        .kingdom-card:hover .kingdom-action {
+            opacity: 1; transform: translateY(0);
+            background: var(--gold); color: var(--bg);
+        }
+
+        /* ══ LIGHTBOX ══ */
+        .lightbox {
+            display: none; position: fixed; z-index: 3000;
+            inset: 0; background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            animation: lightboxFadeIn 0.3s ease;
+        }
+        @keyframes lightboxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .lightbox.active {
+            display: flex; align-items: center; justify-content: center;
+        }
+        .lightbox-content {
+            position: relative; width: 90%; max-width: 1000px; max-height: 80vh;
+            animation: zoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .lightbox-image {
+            width: 100%; max-height: 70vh; object-fit: contain;
+            border-radius: 8px; box-shadow: 0 20px 80px rgba(212,165,116,0.3);
+        }
+        .lightbox-close {
+            position: absolute; top: -50px; right: 0;
+            font-size: 40px; color: var(--gold);
+            background: none; border: none; cursor: pointer;
+            width: 50px; height: 50px; display: flex;
+            align-items: center; justify-content: center;
+            font-weight: 700; transition: all 0.3s;
+        }
+        .lightbox-close:hover { color: var(--white); transform: scale(1.2) rotate(90deg); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(212,165,116,0.2); border: 1px solid rgba(212,165,116,0.4);
+            color: var(--gold); padding: 15px 20px; cursor: pointer;
+            font-size: 24px; font-weight: 700; border-radius: 8px; transition: all 0.3s;
+        }
+        .lightbox-nav:hover { background: rgba(212,165,116,0.4); color: var(--white); }
+        .lightbox-prev { left: -70px; }
+        .lightbox-next { right: -70px; }
+        .lightbox-caption {
+            text-align: center; color: var(--text-secondary);
+            margin-top: 20px; font-size: 15px;
+        }
+
+        /* ══ MODALS ══ */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease; overflow-y: auto;
+        }
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal.show {
+            display: flex; align-items: flex-start;
+            justify-content: center; padding-top: 60px;
+        }
+        .modal-content {
+            background: rgba(20, 15, 10, 0.97);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212,165,116,0.3);
+            max-width: 750px; width: 90%; padding: 60px 50px;
+            position: relative;
+            animation: modalSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 16px; box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            margin-bottom: 60px;
+        }
+        @keyframes modalSlideUp { from { transform: translateY(80px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-close {
+            position: absolute; top: 30px; right: 30px;
+            font-size: 32px; cursor: pointer; color: var(--gold);
+            background: none; border: none; transition: all 0.3s;
+            width: 40px; height: 40px; display: flex;
+            align-items: center; justify-content: center; font-weight: 700;
+        }
+        .modal-close:hover { color: var(--white); transform: rotate(90deg) scale(1.3); }
+        .modal-header {
+            text-align: center; margin-bottom: 35px;
+            border-bottom: 1px solid rgba(212,165,116,0.2); padding-bottom: 25px;
+        }
+        .modal-header h2 { font-size: 2rem; color: var(--white); margin-bottom: 12px; font-weight: 700; }
+        .modal-header p { color: var(--text-secondary); font-style: italic; font-size: 1rem; }
+        .modal-body { color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
+        .modal-body ul { list-style: none; margin-top: 20px; padding-left: 0; }
+        .modal-body li {
+            padding: 12px 0; color: var(--gold);
+            position: relative; padding-left: 28px; font-weight: 600;
+        }
+        .modal-body li::before { content: "✦"; position: absolute; left: 0; font-size: 0.8rem; }
+        .modal-link {
+            display: inline-block; margin-top: 20px; padding: 12px 28px;
+            background: var(--gold); color: var(--bg);
+            text-decoration: none; font-family: 'Poppins', sans-serif;
+            font-weight: 700; letter-spacing: 1px; border-radius: 6px;
+            transition: all 0.3s; font-size: 12px; text-transform: uppercase;
+        }
+        .modal-link:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,165,116,0.3); }
+
+        /* ══ BOTTOM CTA ══ */
+        .bottom-nav {
+            max-width: 1300px; margin: 0 auto 80px;
+            padding: 20px 40px;
+            display: flex; justify-content: center; gap: 20px;
+            opacity: 0;
+        }
+        .btn {
+            padding: 16px 36px; font-size: 12px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+            border: 2px solid var(--gold); background: transparent; color: var(--gold);
+            border-radius: 8px; cursor: pointer; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: var(--gold);
+            transition: left 0.4s ease; z-index: -1;
+        }
+        .btn:hover::before { left: 0; }
+        .btn:hover { color: var(--bg); }
+        .btn-primary { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+        .btn-primary:hover { box-shadow: 0 10px 30px rgba(212,165,116,0.3); transform: translateY(-2px); }
+
+        /* ══ FOOTER ══ */
+        .site-footer {
+            border-top: 1px solid rgba(212,165,116,0.1);
+            padding: 30px 20px; text-align: center;
+            opacity: 0;
+        }
+        .site-footer p {
+            font-family: 'Cinzel', serif; font-size: 0.58rem;
+            letter-spacing: 3px; color: rgba(212,165,116,0.25);
+            text-transform: uppercase;
+        }
+
+        /* ══ GLASS utility ══ */
+        .glass {
+            background: rgba(31, 26, 21, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 768px) {
+            .hub { grid-template-columns: 1fr; padding: 0 20px; }
+            .kingdom-card-image { height: 200px; }
+            .kingdom-content { padding: 20px 18px; }
+            .modal-content { padding: 40px 24px; }
+            .lightbox-prev { left: -10px; }
+            .lightbox-next { right: -10px; }
+            .site-header { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="curtain" id="curtain"></div>
+
+    <!-- ══ MAIN PROJECT HEADER ══ -->
+    <header class="site-header">
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <h1 class="site-title">GLIMPSES OF THE <span>PAST</span></h1>
+            <div class="header-rule"></div>
+            <nav class="site-nav">
+                <a href="../home.html">Home</a>
+                <div class="nav-dot"></div>
+                <a href="../about.html">About</a>
+                <div class="nav-dot" id="navSignupDot"></div>
+                <a href="../signup.html" id="navSignup">Sign Up</a>
+                <div class="nav-dot" id="navLoginDot"></div>
+                <a href="../login.html" id="navLogin">Log In</a>
+                <div class="nav-dot" id="navProfileDot" style="display:none"></div>
+                <a href="../profile.html" id="navProfile" style="display:none">Profile</a>
+                <div class="nav-dot" id="navLogoutDot" style="display:none"></div>
+                <a href="#" id="navLogout" style="display:none">Log Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ══ PAGE HERO ══ -->
+    <div class="page-hero" id="pageHero">
+        <h2>Dynasties & Power</h2>
+        <p>Three thousand years of emperors, wars, and legacies that shaped Indian civilisation — click any kingdom to begin.</p>
+    </div>
+
+    <!-- ══ KINGDOM CARDS (from trail.html) ══ -->
+    <div class="hub" id="hub">
+
+        <!-- ANCIENT INDIA -->
+        <div class="kingdom-card glass" onclick="openKingdomModal('ancient')">
+            <div class="kingdom-card-image" onclick="openLightbox(event, 0)">
+                <img src="ancient.png" alt="Ancient India">
+            </div>
+            <div class="kingdom-content">
+                <div>
+                    <div class="kingdom-emoji">🏛️</div>
+                    <h3>Ancient India</h3>
+                    <div class="kingdom-period">322 BCE — 550 CE</div>
+                    <p class="kingdom-desc">Maurya, Nanda & Gupta dynasties. Ashoka's transformation. Nalanda's golden age.</p>
+                </div>
+                <span class="kingdom-action">Learn More ➜</span>
+            </div>
+        </div>
+
+        <!-- MEDIEVAL INDIA -->
+        <div class="kingdom-card glass" onclick="openKingdomModal('medieval')">
+            <div class="kingdom-card-image" onclick="openLightbox(event, 1)">
+                <img src="medieval.png" alt="Medieval India">
+            </div>
+            <div class="kingdom-content">
+                <div>
+                    <div class="kingdom-emoji">⚔️</div>
+                    <h3>Medieval India</h3>
+                    <div class="kingdom-period">600 CE — 1526 CE</div>
+                    <p class="kingdom-desc">Chola naval empires. Rajput valor. Delhi Sultanate's rise.</p>
+                </div>
+                <span class="kingdom-action">Learn More ➜</span>
+            </div>
+        </div>
+
+        <!-- MUGHAL ERA -->
+        <div class="kingdom-card glass" onclick="openKingdomModal('mughal')">
+            <div class="kingdom-card-image" onclick="openLightbox(event, 2)">
+                <img src="mughal.png" alt="Mughal Era">
+            </div>
+            <div class="kingdom-content">
+                <div>
+                    <div class="kingdom-emoji">👑</div>
+                    <h3>Mughal Era</h3>
+                    <div class="kingdom-period">1336 CE — 1857 CE</div>
+                    <p class="kingdom-desc">Vijayanagara splendor. Maratha resistance. Mughal grandeur.</p>
+                </div>
+                <span class="kingdom-action">Learn More ➜</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ LIGHTBOX ══ -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevLightbox()">❮</button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" class="lightbox-image" src="" alt="Dynasty Image">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="nextLightbox()">❯</button>
+    </div>
+
+    <!-- ══ MODALS ══ -->
+    <div id="ancientModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('ancientModal')">&times;</button>
+            <div class="modal-header">
+                <h2>🏛️ Ancient Indian Dynasties</h2>
+                <p>322 BCE — 550 CE: The Birth of Unified India</p>
+            </div>
+            <div class="modal-body">
+                <p><strong>From modest Nanda rulers to the mighty Gupta empire, Ancient India witnessed unprecedented unity and cultural achievement.</strong></p>
+                <p style="margin-top:15px">Key Dynasties:</p>
+                <ul>
+                    <li><strong>Nanda Dynasty</strong> — Broke aristocratic control, built massive armies</li>
+                    <li><strong>Maurya Empire</strong> — Chandragupta & Ashoka unified the subcontinent</li>
+                    <li><strong>Gupta Empire</strong> — Golden age of science, mathematics, and art</li>
+                </ul>
+                <p style="margin-top:15px"><strong>Why it matters:</strong> Ashoka's moral transformation created the first welfare state. Gupta scientists invented zero and the decimal system — foundations of modern mathematics.</p>
+                <a href="ancient.html" class="modal-link">Explore Full Details →</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="medievalModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('medievalModal')">&times;</button>
+            <div class="modal-header">
+                <h2>⚔️ Medieval Indian Empires</h2>
+                <p>600 CE — 1526 CE: Kingdoms in Conflict</p>
+            </div>
+            <div class="modal-body">
+                <p><strong>Medieval India saw the rise of regional powers — naval Cholas, warrior Rajputs, and the Delhi Sultanate's expansion from Central Asia.</strong></p>
+                <p style="margin-top:15px">Key Powers:</p>
+                <ul>
+                    <li><strong>Chola Empire</strong> — Dominated Indian Ocean trade, built magnificent temples</li>
+                    <li><strong>Rajput Kingdoms</strong> — Warrior culture, fortress cities, artistic patronage</li>
+                    <li><strong>Delhi Sultanate</strong> — Islamic rule, new architecture, administrative systems</li>
+                </ul>
+                <p style="margin-top:15px"><strong>Why it matters:</strong> Chola merchant ships reached Java, China, and the Persian Gulf. Delhi Sultanate introduced Persian-Islamic culture to India.</p>
+                <a href="medieval.html" class="modal-link">Explore Full Details →</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="mughalModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('mughalModal')">&times;</button>
+            <div class="modal-header">
+                <h2>👑 Empires & Legacy</h2>
+                <p>1336 CE — 1857 CE: Glory, Resistance & Transformation</p>
+            </div>
+            <div class="modal-body">
+                <p><strong>From Vijayanagara's Hindu resistance to Maratha warfare, and finally Mughal's architectural grandeur.</strong></p>
+                <p style="margin-top:15px">Key Powers:</p>
+                <ul>
+                    <li><strong>Vijayanagara Empire</strong> — Last great Hindu empire, built Hampi's temples</li>
+                    <li><strong>Maratha Empire</strong> — Shivaji's resistance, cavalry tactics, regional power</li>
+                    <li><strong>Mughal Empire</strong> — Taj Mahal, Akbar's administration, Persian culture</li>
+                </ul>
+                <p style="margin-top:15px"><strong>Why it matters:</strong> Maratha empire revived Indian sovereignty. Mughal legacy shaped modern Indian culture, architecture, and administration.</p>
+                <a href="legacy.html" class="modal-link">Explore Full Details →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ BOTTOM CTA ══ -->
+    <div class="bottom-nav" id="bottomNav">
+        <a class="btn btn-primary" href="ancient.html">START EXPLORING →</a>
+        <a class="btn" href="../home.html">← Back to Home</a>
+    </div>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="site-footer" id="siteFooter">
+        <p>Glimpses of the Past &nbsp;·&nbsp; Dynasties & Power &nbsp;·&nbsp; Ancient India Heritage Archive</p>
+    </footer>
+
+    <!-- ══ SCRIPTS ══ -->
+    <script>
+        /* ── LIGHTBOX ── */
+        const galleryImages = [
+            { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000&fit=crop', caption: 'Ancient India — Maurya & Gupta Empires' },
+            { src: 'https://images.unsplash.com/photo-1534080564897-61f3b7ac786d?w=1000&fit=crop', caption: 'Medieval India — Chola, Rajput & Delhi Sultanate' },
+            { src: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&fit=crop',    caption: 'Mughal Era — Vijayanagara, Maratha & Mughal' }
+        ];
+        let currentImageIndex = 0;
+
+        function openLightbox(event, index) {
+            event.stopPropagation();
+            currentImageIndex = index;
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightboxImage').src = galleryImages[index].src;
+            document.getElementById('lightboxCaption').textContent = galleryImages[index].caption;
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        function nextLightbox() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            document.getElementById('lightboxImage').src = galleryImages[currentImageIndex].src;
+            document.getElementById('lightboxCaption').textContent = galleryImages[currentImageIndex].caption;
+        }
+        function prevLightbox() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            document.getElementById('lightboxImage').src = galleryImages[currentImageIndex].src;
+            document.getElementById('lightboxCaption').textContent = galleryImages[currentImageIndex].caption;
+        }
+        document.getElementById('lightbox').addEventListener('click', e => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        /* ── MODALS ── */
+        function openKingdomModal(kingdom) {
+            const id = kingdom + 'Modal';
+            const modal = document.getElementById(id);
+            if (modal) { modal.classList.add('show'); document.body.style.overflow = 'hidden'; }
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) { modal.classList.remove('show'); document.body.style.overflow = 'auto'; }
+        }
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', e => {
+                if (e.target === modal) { modal.classList.remove('show'); document.body.style.overflow = 'auto'; }
+            });
+        });
+
+        /* ── KEYBOARD NAVIGATION ── */
+        document.addEventListener('keydown', e => {
+            const lb = document.getElementById('lightbox');
+            if (lb.classList.contains('active')) {
+                if (e.key === 'ArrowRight') nextLightbox();
+                if (e.key === 'ArrowLeft')  prevLightbox();
+                if (e.key === 'Escape')     closeLightbox();
+                return;
+            }
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.show').forEach(m => {
+                    m.classList.remove('show'); document.body.style.overflow = 'auto';
+                });
+            }
+        });
+
+        /* ── IMAGE FADE-IN ── */
+        document.querySelectorAll('img').forEach(img => {
+            img.style.opacity = '0';
+            img.addEventListener('load', () => {
+                img.style.transition = 'opacity 0.5s ease-in';
+                img.style.opacity = '1';
+            });
+            if (img.complete) { img.style.opacity = '1'; }
+        });
+
+        /* ── goToPage (used by Back to Home btn) ── */
+        window.goToPage = function(url) {
+            const c = document.getElementById('curtain');
+            if (!c) { window.location.href = url; return; }
+            c.style.pointerEvents = 'all';
+            gsap.to(c, { y: 0, duration: 0.75, ease: 'power3.inOut',
+                onComplete: () => { window.location.href = url; }
+            });
+        };
+    </script>
+
+    <!-- pages.js handles auth guard + nav auth state -->
+    <script type="module" src="../pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════
+   ABOUT PAGE — University Grid
+═══════════════════════════════════════ */
+
+.about-wrap {
+  padding-top: 5rem;
+  min-height: 100vh;
+}
+
+.about-hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  background: linear-gradient(to bottom,
+    rgba(201,148,58,0.05) 0%,
+    transparent 100%);
+  border-bottom: 1px solid rgba(201,148,58,0.1);
+}
+
+.about-hero-inner { max-width: 720px; margin: 0 auto; }
+
+.about-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--gold-light);
+  margin: 1.5rem 0 1rem;
+}
+
+.about-subtitle {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  color: var(--parchment-deep);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ── Grid ── */
+.universities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.universities-grid.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* ── Cards ── */
+.uni-card {
+  display: block;
+  text-decoration: none;
+  border: 1px solid rgba(201,148,58,0.18);
+  border-radius: 6px;
+  background: var(--dark-surface);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.uni-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,148,58,0.07), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.uni-card:hover {
+  border-color: rgba(201,148,58,0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,148,58,0.1);
+}
+
+.uni-card:hover::after { opacity: 1; }
+
+.uni-card--wide {
+  grid-column: span 2;
+}
+
+.uni-card-inner {
+  padding: 2rem 2rem 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.uni-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.uni-era {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.uni-emblem {
+  font-size: 1.8rem;
+  color: var(--gold);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.uni-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--gold-light);
+  margin: 0 0 0.3rem;
+  line-height: 1;
+}
+
+.uni-tagline {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  margin: 0 0 1rem;
+}
+
+.uni-desc {
+  font-size: var(--fs-base);
+  color: var(--parchment-deep);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+/* Stats row */
+.uni-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(201,148,58,0.12);
+  padding-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.stat-lbl {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* CTA */
+.uni-cta {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.uni-card:hover .uni-cta { opacity: 1; }
+
+/* Footer of about page */
+.about-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(201,148,58,0.1);
+}
+
+/* ── Light theme overrides ── */
+body.light .about-hero {
+  background: rgba(201,148,58,0.05);
+}
+body.light .uni-card {
+  background: rgba(255,255,255,0.6);
+  border-color: rgba(201,148,58,0.25);
+}
+body.light .uni-card:hover {
+  border-color: rgba(201,148,58,0.6);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.15);
+}
+body.light .uni-name { color: var(--crimson); }
+body.light .uni-era  { color: var(--gold); }
+body.light .uni-tagline { color: var(--ink-faint); }
+body.light .uni-desc { color: var(--ink-soft); }
+body.light .stat-num { color: var(--crimson); }
+body.light .uni-cta  { color: var(--gold); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .universities-grid { grid-template-columns: 1fr; }
+  .uni-card--wide { grid-column: span 1; }
+}
