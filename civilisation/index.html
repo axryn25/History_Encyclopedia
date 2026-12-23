@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Civilisations — Indus Valley</title>
+  <link rel="stylesheet" href="civ-theme.css">
+  <style>
+    /* ── INDEX HERO ── */
+    .index-hero {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    /* SVG city silhouette background */
+    .city-silhouette {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      opacity: 0.14;
+    }
+
+    /* Gradient overlay */
+    .index-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(181,82,42,0.18) 0%, transparent 70%);
+    }
+
+    /* Animated dust particles */
+    .dust {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .dust-pt {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--sand-dark);
+      opacity: 0;
+      animation: dustFloat linear infinite;
+    }
+
+    @keyframes dustFloat {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.2; }
+      100% { transform: translateY(-180px) translateX(var(--dx, 20px)); opacity: 0; }
+    }
+
+    .index-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 24px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease 0.15s, transform 1s ease 0.15s;
+    }
+    .index-hero-content.visible { opacity: 1; transform: translateY(0); }
+
+    .hero-overline {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      color: var(--terra-light);
+      margin-bottom: 24px;
+    }
+
+    .index-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      font-weight: 900;
+      color: var(--ash);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .index-main-title em {
+      font-style: italic;
+      color: var(--sand-dark);
+      display: block;
+    }
+
+    .index-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(242,232,212,0.65);
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(232,213,176,0.4);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      animation: bobDown 2.4s ease-in-out infinite;
+    }
+    .scroll-cue::after {
+      content: '↓';
+      font-size: 1.2rem;
+      color: rgba(181,82,42,0.6);
+    }
+    @keyframes bobDown {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ── INTRO TEXT ── */
+    .intro-band {
+      background: var(--ink);
+      padding: 80px 48px;
+      display: flex;
+      gap: 80px;
+      align-items: flex-start;
+    }
+    .intro-stat {
+      flex-shrink: 0;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding-right: 80px;
+    }
+    .intro-stat .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--terra-light);
+      line-height: 1;
+      display: block;
+    }
+    .intro-stat .big-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(232,213,176,0.4);
+      margin-top: 8px;
+      display: block;
+    }
+    .intro-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: rgba(232,213,176,0.7);
+    }
+    .intro-text p + p { margin-top: 1em; }
+
+    @media (max-width: 768px) {
+      .intro-band { flex-direction: column; gap: 40px; padding: 48px 20px; }
+      .intro-stat { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 32px; }
+    }
+
+    /* ── CIVILISATION CARDS ── */
+    .cards-section {
+      padding: 80px 48px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-heading::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--terra);
+    }
+
+    .civ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+
+    .civ-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink-soft);
+      aspect-ratio: 3/2;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .civ-card-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: sepia(35%) contrast(0.85) brightness(0.6);
+      transform: scale(1.08);
+      transition: transform 0.7s ease, filter 0.5s ease;
+    }
+    .civ-card:hover .civ-card-img {
+      transform: scale(1.0);
+      filter: sepia(20%) contrast(0.9) brightness(0.75);
+    }
+
+    .civ-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,18,8,0.9) 0%, rgba(28,18,8,0.3) 60%, transparent 100%);
+      transition: opacity 0.4s;
+    }
+
+    .civ-card-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 28px 30px;
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+    .civ-card:hover .civ-card-body { transform: translateY(0); }
+
+    .civ-card-period {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--terra-light);
+      margin-bottom: 8px;
+    }
+
+    .civ-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: var(--ash);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .civ-card-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(232,213,176,0.65);
+      line-height: 1.5;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .civ-card:hover .civ-card-desc { max-height: 80px; opacity: 1; }
+
+    .civ-card-arrow {
+      position: absolute;
+      top: 24px; right: 24px;
+      z-index: 2;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(242,232,212,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(232,213,176,0.5);
+      font-size: 1rem;
+      transform: translateX(-4px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s;
+    }
+    .civ-card:hover .civ-card-arrow {
+      transform: translateX(0);
+      opacity: 1;
+      border-color: var(--terra-light);
+      color: var(--terra-light);
+    }
+
+    /* ── FEATURED (first card larger) ── */
+    .civ-card.featured {
+      aspect-ratio: unset;
+      grid-column: span 2;
+      min-height: 380px;
+    }
+    @media (max-width: 700px) {
+      .civ-card.featured { grid-column: span 1; min-height: 260px; }
+      .cards-section { padding: 48px 16px; }
+    }
+
+    /* ── TIMELINE BAND ── */
+    .timeline-band {
+      background: var(--ash);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px;
+      overflow-x: auto;
+    }
+    .timeline-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 36px;
+    }
+    .timeline-track {
+      position: relative;
+      height: 3px;
+      background: var(--border);
+      margin: 40px 0;
+      min-width: 600px;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 100%;
+      background: linear-gradient(90deg, var(--terra-dark), var(--terra-light), var(--sand-dark));
+      opacity: 0.4;
+    }
+    .tl-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .tl-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--terra);
+      border: 2px solid var(--page);
+      box-shadow: 0 0 0 2px var(--terra);
+    }
+    .tl-label {
+      position: absolute;
+      white-space: nowrap;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .tl-label.above { bottom: 18px; left: 50%; transform: translateX(-50%); }
+    .tl-label.below { top: 18px;  left: 50%; transform: translateX(-50%); }
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--terra-dark);
+    }
+    .tl-label.above .tl-year { display: block; text-align: center; }
+    .tl-label.below .tl-year { display: block; text-align: center; }
+
+  </style>
+</head>
+<body>
+
+  <div id="scroll-bar"></div>
+  <div id="page-veil"></div>
+
+  <!-- NAV -->
+  <nav class="top-nav">
+    <a href="../home.html" class="nav-brand">Glimpses of the Past</a>
+    <ul class="nav-links">
+      <li><a href="../home.html">Home</a></li>
+      <li><a href="index.html" class="active">Civilisations</a></li>
+      <li><a href="../dynasties/dynasties.html">Dynasties</a></li>
+      <li><a href="../project2/index.html">Universities</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="index-hero">
+    <!-- Animated dust -->
+    <div class="dust" id="dustContainer"></div>
+
+    <!-- City silhouette SVG -->
+    <svg class="city-silhouette" viewBox="0 0 1400 200" preserveAspectRatio="xMidYMax meet" fill="var(--sand)">
+      <!-- Stepped pyramid / ziggurat shapes -->
+      <rect x="80" y="120" width="120" height="80"/>
+      <rect x="95" y="90" width="90" height="30"/>
+      <rect x="110" y="65" width="60" height="25"/>
+      <rect x="125" y="45" width="30" height="20"/>
+      <!-- Fort walls -->
+      <rect x="230" y="140" width="200" height="60"/>
+      <rect x="230" y="128" width="18" height="12"/><rect x="258" y="128" width="18" height="12"/>
+      <rect x="286" y="128" width="18" height="12"/><rect x="314" y="128" width="18" height="12"/>
+      <rect x="342" y="128" width="18" height="12"/><rect x="412" y="128" width="18" height="12"/>
+      <!-- Stupa dome -->
+      <ellipse cx="550" cy="130" rx="65" ry="55"/>
+      <rect x="525" y="80" width="50" height="30"/>
+      <rect x="537" y="60" width="26" height="22"/>
+      <line x1="550" y1="60" x2="550" y2="35" stroke="var(--sand)" stroke-width="4"/>
+      <!-- Granary blocks -->
+      <rect x="660" y="110" width="80" height="90"/>
+      <rect x="750" y="120" width="70" height="80"/>
+      <rect x="828" y="100" width="90" height="100"/>
+      <!-- Minaret / pillar -->
+      <rect x="960" y="50" width="28" height="150"/>
+      <ellipse cx="974" cy="48" rx="22" ry="12"/>
+      <circle cx="974" cy="36" r="8"/>
+      <!-- More city blocks -->
+      <rect x="1010" y="130" width="150" height="70"/>
+      <rect x="1170" y="115" width="100" height="85"/>
+      <rect x="1280" y="140" width="120" height="60"/>
+    </svg>
+
+    <div class="index-hero-content" id="heroContent">
+      <p class="hero-overline">Indus Valley Civilisation · 3300–1300 BCE</p>
+      <h1 class="index-main-title">Ancient<em>Civilisations</em></h1>
+      <p class="index-sub">Explore the cities, culture, and legacy of humanity's earliest urban experiment — carved in stone, sealed in clay, whispered by rivers.</p>
+      <span class="scroll-cue">Explore</span>
+    </div>
+  </section>
+
+  <!-- INTRO BAND -->
+  <div class="intro-band">
+    <div class="intro-stat">
+      <span class="big-num">5M+</span>
+      <span class="big-label">Peak Population</span>
+    </div>
+    <div class="intro-text">
+      <p>The Indus Valley Civilisation was one of the three early cradles of the ancient world, roughly contemporary with ancient Egypt and Mesopotamia. At its height it covered an area larger than both combined — stretching from Balochistan to Gujarat, from Afghanistan to the Gangetic plains.</p>
+      <p>It built cities with grid streets, underground drainage, standardised bricks and weights — achievements that would not be matched for another two thousand years. Four major sites remain its most remarkable windows: Harappa, Mohenjo-daro, Dholavira, and Lothal.</p>
+    </div>
+  </div>
+
+  <!-- CIVILISATION CARDS -->
+  <section class="cards-section">
+    <p class="section-heading">Major Sites &amp; Cities</p>
+
+    <div class="civ-grid">
+
+      <!-- IVC Overview (featured) -->
+      <a href="ivc.html" class="civ-card featured">
+        <div class="civ-card-img" style="background-image: url('images/IVC-major-sites-2.jpg');"></div>
+        <div class="civ-card-arrow">→</div>
+        <div class="civ-card-body">
+          <p class="civ-card-period">3300 – 1300 BCE · Overview</p>
+          <h2 class="civ-card-name">Indus Valley<br>Civilisation</h2>
+          <p class="civ-card-desc">The overarching story — etymology, extent, culture, discovery, and the mystery of its decline.</p>
+        </div>
+      </a>
+
+      <!-- Harappan -->
+      <a href="harappan.html" class="civ-card">
+        <div class="civ-card-img" style="background-image: url('images/harappan.jpg');"></div>
+        <div class="civ-card-arrow">→</div>
+        <div class="civ-card-body">
+          <p class="civ-card-period">2600 – 1900 BCE</p>
+          <h2 class="civ-card-name">Harappan Civilisation</h2>
+          <p class="civ-card-desc">Pre-Harappan roots, mature urban centres, arts and crafts of a sophisticated Bronze Age culture.</p>
+        </div>
+      </a>
+
+      <!-- Mohenjo-daro -->
+      <a href="mohenjo.html" class="civ-card">
+        <div class="civ-card-img" style="background-image: url('images/mohenjo.jpg');"></div>
+        <div class="civ-card-arrow">→</div>
+        <div class="civ-card-body">
+          <p class="civ-card-period">2500 – 1700 BCE</p>
+          <h2 class="civ-card-name">Mohenjo-Daro</h2>
+          <p class="civ-card-desc">The Great Bath, the Citadel, and a city of 40,000 — rediscovered by archaeologists a century ago.</p>
+        </div>
+      </a>
+
+      <!-- Dholavira -->
+      <a href="dholavira.html" class="civ-card">
+        <div class="civ-card-img" style="background-image: url('images/Dholavira background.jpg');"></div>
+        <div class="civ-card-arrow">→</div>
+        <div class="civ-card-body">
+          <p class="civ-card-period">2650 – 2100 BCE</p>
+          <h2 class="civ-card-name">Dholavira</h2>
+          <p class="civ-card-desc">The stone city of Gujarat — signboards, reservoirs, and a sophisticated water-harvesting system.</p>
+        </div>
+      </a>
+
+      <!-- Lothal -->
+      <a href="lothal.html" class="civ-card">
+        <div class="civ-card-img" style="background-image: url('images/Lothal.JPG');"></div>
+        <div class="civ-card-arrow">→</div>
+        <div class="civ-card-body">
+          <p class="civ-card-period">2400 – 1900 BCE</p>
+          <h2 class="civ-card-name">Lothal</h2>
+          <p class="civ-card-desc">World's earliest dockyard, master jewellers, and the maritime trade hub of ancient India.</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TIMELINE BAND -->
+  <div class="timeline-band">
+    <p class="timeline-label">Chronological Overview</p>
+    <div class="timeline-track">
+      <div class="tl-node" style="left:3%">
+        <div class="tl-dot"></div>
+        <div class="tl-label above"><span class="tl-year">7000 BCE</span>Mehrgarh</div>
+      </div>
+      <div class="tl-node" style="left:20%">
+        <div class="tl-dot"></div>
+        <div class="tl-label below"><span class="tl-year">3300 BCE</span>Early IVC</div>
+      </div>
+      <div class="tl-node" style="left:38%">
+        <div class="tl-dot"></div>
+        <div class="tl-label above"><span class="tl-year">2600 BCE</span>Mature Harappan</div>
+      </div>
+      <div class="tl-node" style="left:52%">
+        <div class="tl-dot"></div>
+        <div class="tl-label below"><span class="tl-year">2400 BCE</span>Lothal Founded</div>
+      </div>
+      <div class="tl-node" style="left:65%">
+        <div class="tl-dot"></div>
+        <div class="tl-label above"><span class="tl-year">1900 BCE</span>Urban Decline</div>
+      </div>
+      <div class="tl-node" style="left:82%">
+        <div class="tl-dot"></div>
+        <div class="tl-label below"><span class="tl-year">1300 BCE</span>Late Harappan ends</div>
+      </div>
+      <div class="tl-node" style="left:97%">
+        <div class="tl-dot"></div>
+        <div class="tl-label above"><span class="tl-year">1920s CE</span>Rediscovery</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span class="footer-brand">Glimpses of the Past</span>
+    <span class="footer-copy">© 2026 · Ancient India Heritage Archive</span>
+  </footer>
+
+  <script src="civ-script.js"></script>
+  <script>
+    // Dust particles
+    const container = document.getElementById('dustContainer');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'dust-pt';
+      const size = Math.random() * 3 + 1;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        bottom:${Math.random()*30}%;
+        --dx:${(Math.random()-0.5)*40}px;
+        animation-duration:${5+Math.random()*7}s;
+        animation-delay:${Math.random()*8}s;
+      `;
+      container.appendChild(p);
+    }
+    // Hero entrance
+    setTimeout(() => document.getElementById('heroContent').classList.add('visible'), 100);
+
+    // Animate civ-blocks (cards section uses different selector)
+    const cards = document.querySelectorAll('.civ-card');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'none';
+          }, i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    cards.forEach(c => {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(20px)';
+      c.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      obs.observe(c);
+    });
+  </script>
+</body>
+</html>
