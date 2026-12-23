@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — Glimpses of the Past</title>
+    <link rel="stylesheet" href="theme.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+        .page-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* ══ PROFILE SECTION ══ */
+        .profile-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 80px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(150deg, rgba(65,35,10,0.55) 0%, rgba(26,14,5,0.88) 100%);
+            border: 1px solid rgba(201,168,76,0.2);
+            padding: 52px 44px 48px;
+            position: relative;
+            opacity: 0;
+            text-align: center;
+        }
+
+        /* Corner brackets */
+        .profile-card::before, .profile-card::after {
+            content: ''; position: absolute;
+            width: 22px; height: 22px;
+            border-color: var(--gold-dark); border-style: solid; opacity: 0.5;
+        }
+        .profile-card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .profile-card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        .card-top-line {
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            opacity: 0.5;
+        }
+
+        /* ── Avatar ── */
+        .avatar-ring {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(201,168,76,0.35);
+            margin: 0 auto 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(201,168,76,0.18), 0 0 60px rgba(201,168,76,0.08);
+            background: rgba(26,14,5,0.8);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .avatar-ring::before {
+            content: '';
+            position: absolute; inset: -2px;
+            border-radius: 50%;
+            background: conic-gradient(
+                rgba(201,168,76,0.6) 0deg,
+                transparent 120deg,
+                rgba(201,168,76,0.2) 180deg,
+                transparent 300deg,
+                rgba(201,168,76,0.6) 360deg
+            );
+            animation: ring-spin 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes ring-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .avatar-ring img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ── Name & Email ── */
+        .profile-name {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--ivory);
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(201,168,76,0.3);
+        }
+
+        .profile-email {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--gold);
+            opacity: 0.65;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        /* ── Divider ── */
+        .profile-divider {
+            display: flex; align-items: center; gap: 14px;
+            margin: 0 0 28px;
+        }
+        .profile-divider::before, .profile-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2));
+        }
+        .profile-divider::after {
+            background: linear-gradient(90deg, rgba(201,168,76,0.2), transparent);
+        }
+        .profile-divider span {
+            font-family: 'Cinzel', serif; font-size: 0.55rem;
+            letter-spacing: 4px; color: rgba(201,168,76,0.35);
+            text-transform: uppercase;
+        }
+
+        /* ── Info badges ── */
+        .profile-badges {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap; margin-bottom: 36px;
+        }
+
+        .badge {
+            padding: 7px 18px;
+            border: 1px solid rgba(201,168,76,0.18);
+            background: rgba(26,14,5,0.5);
+            font-family: 'Cinzel', serif;
+            font-size: 0.58rem; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--parchment);
+            opacity: 0.75;
+        }
+
+        /* ── Logout button ── */
+        .btn-logout {
+            width: 100%; padding: 13px;
+            background: transparent;
+            border: 1px solid rgba(201,168,76,0.3);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem; letter-spacing: 5px;
+            text-transform: uppercase; cursor: pointer;
+            position: relative; overflow: hidden;
+            transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+        .btn-logout::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.1), transparent);
+            transform: translateX(-100%); transition: transform 0.55s ease;
+        }
+        .btn-logout:hover::before { transform: translateX(100%); }
+        .btn-logout:hover {
+            background: rgba(201,168,76,0.08);
+            border-color: rgba(201,168,76,0.5);
+            color: var(--ivory);
+            box-shadow: 0 0 24px rgba(201,168,76,0.15);
+        }
+
+        /* ── Explore link ── */
+        .profile-explore {
+            margin-top: 18px;
+            font-family: 'IM Fell English', serif;
+            font-style: italic; font-size: 0.82rem;
+            color: var(--parchment); opacity: 0.55;
+        }
+        .profile-explore a {
+            color: var(--gold); text-decoration: none;
+            transition: opacity 0.25s;
+        }
+        .profile-explore a:hover { opacity: 0.75; }
+
+        /* ── Loading skeleton ── */
+        .avatar-loader {
+            width: 60px; height: 60px;
+            border: 2px solid rgba(201,168,76,0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .header-content, .site-footer { opacity: 0; }
+
+        @media (max-width: 500px) {
+            .profile-card { padding: 40px 26px 36px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="curtain" id="curtain"></div>
+    <div class="page-wrap">
+
+        <header class="site-header">
+            <div class="header-bg"></div>
+            <div class="header-content">
+                <h1 class="site-title">GLIMPSES OF THE <span>PAST</span></h1>
+                <div class="header-rule"></div>
+                <nav class="site-nav">
+                    <a href="home.html">Home</a>
+                    <div class="nav-dot"></div>
+                    <a href="about.html">About</a>
+                    <div class="nav-dot" id="navSignupDot"></div>
+                    <a href="signup.html" id="navSignup">Sign Up</a>
+                    <div class="nav-dot" id="navLoginDot"></div>
+                    <a href="login.html" id="navLogin">Log In</a>
+                    <div class="nav-dot" id="navProfileDot" style="display:none"></div>
+                    <a href="profile.html" class="active" id="navProfile" style="display:none">Profile</a>
+                    <div class="nav-dot" id="navLogoutDot" style="display:none"></div>
+                    <a href="#" id="navLogout" style="display:none">Log Out</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="profile-section">
+            <div class="profile-card" id="profileCard">
+                <div class="card-top-line"></div>
+
+                <!-- Avatar -->
+                <div class="avatar-ring" id="avatarRing">
+                    <div class="avatar-loader" id="avatarLoader"></div>
+                </div>
+
+                <!-- Name & Email -->
+                <h2 class="profile-name" id="profileName">Loading…</h2>
+                <p class="profile-email" id="profileEmail"></p>
+
+                <div class="profile-divider"><span>✦</span></div>
+
+                <!-- Info badges -->
+                <div class="profile-badges">
+                    <span class="badge" id="badgeProvider">—</span>
+                    <span class="badge">Heritage Archive</span>
+                    <span class="badge" id="badgeJoined">—</span>
+                </div>
+
+                <!-- Logout -->
+                <button class="btn-logout" id="logoutBtn">Sign Out</button>
+
+                <!-- Explore link -->
+                <p class="profile-explore">
+                    Continue your journey — <a href="home.html">return home</a>
+                </p>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>Glimpses of the Past &nbsp;·&nbsp; Ancient India Heritage Archive</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { onAuth, logOut }  from "./firebase.js";
+        import { initNav, goTo }   from "./nav.js";
+
+        initNav();
+
+        // Curtain reveal
+        gsap.set("#curtain", { y: 0 });
+        gsap.to("#curtain", { y: "-100%", duration: 0.9, ease: "power3.inOut", delay: 0.1,
+            onComplete: () => document.getElementById("curtain").style.pointerEvents = "none"
+        });
+
+        // Page fade-in
+        gsap.to(".header-content", { opacity: 1, duration: 1.0, delay: 0.4 });
+        gsap.to("#profileCard",    { opacity: 1, duration: 1.0, delay: 0.7 });
+        gsap.to(".site-footer",    { opacity: 1, duration: 1.0, delay: 1.0 });
+
+        // Auth guard + load profile
+        onAuth(user => {
+            if (!user) { goTo("login.html"); return; }
+
+            const name    = user.displayName || user.email.split("@")[0];
+            const email   = user.email;
+            const uid     = user.uid;
+
+            // Display name & email
+            document.getElementById("profileName").textContent  = name;
+            document.getElementById("profileEmail").textContent = email;
+
+            // Provider badge
+            const providerMap = {
+                "password":   "Email Account",
+                "google.com": "Google Account"
+            };
+            const provider = user.providerData?.[0]?.providerId || "password";
+            document.getElementById("badgeProvider").textContent = providerMap[provider] || "Account";
+
+            // Joined date
+            if (user.metadata?.creationTime) {
+                const d = new Date(user.metadata.creationTime);
+                const month = d.toLocaleString("default", { month: "long" });
+                document.getElementById("badgeJoined").textContent = `Joined ${month} ${d.getFullYear()}`;
+            }
+
+            // DiceBear animated avatar — use uid as seed for consistency
+            // Style: "adventurer" gives fun illustrated humans; "lorelei" is also great
+            const avatarUrl = `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(uid)}&backgroundColor=1a0e05&backgroundType=solid`;
+
+            const img = new Image();
+            img.onload = () => {
+                const ring = document.getElementById("avatarRing");
+                ring.innerHTML = `<img src="${avatarUrl}" alt="Profile avatar">`;
+            };
+            img.onerror = () => {
+                // Fallback: use initials
+                const ring = document.getElementById("avatarRing");
+                const initials = name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
+                ring.innerHTML = `<span style="
+                    font-family:'Cinzel Decorative',serif;
+                    font-size:2rem; color:var(--gold);
+                    letter-spacing:2px;
+                ">${initials}</span>`;
+            };
+            img.src = avatarUrl;
+        });
+
+        // Logout button
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await logOut();
+            goTo("index.html");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glimpses of the Past</title>
+
+    <!-- Google Fonts — loads from network, gracefully falls back -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════
+           RESET + ROOT
+        ══════════════════════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold:       #C9A84C;
+            --gold-light: #E8C97A;
+            --gold-dark:  #8B6914;
+            --ivory:      #F5ECD7;
+            --parchment:  #DEC99A;
+            --brown-deep: #1A0E05;
+            --glow:       rgba(201,168,76,0.35);
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Cinzel', Georgia, serif;
+        }
+
+        /* ══════════════════════════
+           SKY
+        ══════════════════════════ */
+        #sky {
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse 120% 90% at 50% 110%,
+                #3B1A05 0%, #200D02 30%, #0D0401 60%, #000 100%);
+            opacity: 0;
+            z-index: 0;
+        }
+
+        /* ══════════════════════════
+           STARS
+        ══════════════════════════ */
+        #stars {
+            position: fixed; inset: 0;
+            opacity: 0; z-index: 1;
+        }
+        .star {
+            position: absolute; border-radius: 50%; background: #fff;
+        }
+
+        /* ══════════════════════════
+           HORIZON GLOW
+        ══════════════════════════ */
+        #horizon {
+            position: fixed;
+            bottom: 36%; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 5%,
+                rgba(201,168,76,0.7) 50%,
+                transparent 95%);
+            filter: blur(3px);
+            opacity: 0; z-index: 2;
+        }
+
+        /* ══════════════════════════
+           GROUND
+        ══════════════════════════ */
+        #ground {
+            position: fixed;
+            bottom: 0; left: -10%; right: -10%;
+            height: 38%;
+            background: linear-gradient(to top,
+                #100602 0%,
+                #1A0A03 40%,
+                rgba(40,18,5,0.5) 80%,
+                transparent 100%);
+            opacity: 0; z-index: 2;
+        }
+
+        /* ══════════════════════════
+           MONUMENT WRAPS
+        ══════════════════════════ */
+        .mon {
+            position: fixed;
+            opacity: 0; z-index: 3;
+            filter: drop-shadow(0 0 16px rgba(201,168,76,0.2));
+        }
+
+        #m-taj    { bottom: 30%; left: 50%; transform: translateX(-50%); }
+        #m-qutub  { bottom: 30%; left: 10%; }
+        #m-stupa  { bottom: 30%; right: 10%; }
+        #m-gopura { bottom: 30%; left: 28%; }
+        #m-pillar { bottom: 30%; right: 29%; }
+
+        /* ══════════════════════════
+           TEXT LAYER
+        ══════════════════════════ */
+        #text-layer {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 10; pointer-events: none;
+            padding-bottom: 6vh;
+        }
+
+        #preText {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            opacity: 0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 24px var(--glow);
+        }
+
+        #mainTitle {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: clamp(2rem, 5.5vw, 5rem);
+            color: var(--ivory);
+            letter-spacing: 8px;
+            line-height: 1.18;
+            text-align: center;
+            opacity: 0;
+            text-shadow:
+                0 0 60px rgba(201,168,76,0.55),
+                0 0 25px rgba(201,168,76,0.3),
+                0 3px 10px rgba(0,0,0,0.95);
+        }
+
+        #mainTitle .g { color: var(--gold-light); }
+
+        #titleRule {
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 22px auto;
+            opacity: 0;
+        }
+
+        #subText {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-style: italic;
+            color: var(--parchment);
+            font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+            letter-spacing: 5px;
+            opacity: 0;
+            margin-bottom: 0;
+        }
+
+        /* ══════════════════════════
+           GOLD PARTICLES
+        ══════════════════════════ */
+        #particles { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+        .pt {
+            position: absolute;
+            width: 2px; height: 2px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        /* ══════════════════════════
+           LOADER
+        ══════════════════════════ */
+        #loader {
+            position: fixed;
+            bottom: 72px; left: 50%;
+            transform: translateX(-50%);
+            width: 300px; text-align: center;
+            opacity: 0; z-index: 20;
+        }
+
+        .ldr-label {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 0.55rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(201,168,76,0.45);
+            margin-bottom: 10px;
+        }
+
+        .ldr-track {
+            width: 100%; height: 1px;
+            background: rgba(201,168,76,0.12);
+            overflow: hidden; position: relative;
+        }
+
+        .ldr-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            position: relative;
+        }
+
+        .ldr-fill::after {
+            content: '';
+            position: absolute; top: 0; right: -20px;
+            width: 20px; height: 100%;
+            background: rgba(255,255,255,0.5);
+            filter: blur(3px);
+        }
+
+        .ldr-pct {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 0.58rem; letter-spacing: 3px;
+            color: var(--gold-dark); margin-top: 8px;
+        }
+
+        /* ══════════════════════════
+           ENGAGE BUTTON
+        ══════════════════════════ */
+        #engageBtn {
+            position: fixed;
+            bottom: 60px; left: 50%;
+            transform: translateX(-50%);
+            padding: 13px 55px;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 0.75rem;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.4);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+            transition: color 0.35s, border-color 0.35s, background 0.35s;
+        }
+
+        #engageBtn:hover {
+            color: var(--ivory);
+            border-color: var(--gold-light);
+            background: rgba(201,168,76,0.1);
+        }
+
+        /* ══════════════════════════
+           TRANSITION OVERLAY
+        ══════════════════════════ */
+        #overlay {
+            position: fixed; inset: 0;
+            background: var(--brown-deep);
+            opacity: 0; pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ══════════════════════════
+           NOISE TEXTURE
+        ══════════════════════════ */
+        #noise {
+            position: fixed; inset: 0;
+            opacity: 0.35; z-index: 9998; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+            background-size: 256px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sky"></div>
+    <div id="stars"></div>
+    <div id="ground"></div>
+    <div id="horizon"></div>
+    <div id="particles"></div>
+    <div id="noise"></div>
+
+    <!-- ══ TAJ MAHAL ══ -->
+    <div class="mon" id="m-taj">
+        <svg width="360" height="260" viewBox="0 0 360 260" fill="none">
+            <ellipse cx="180" cy="118" rx="54" ry="56" fill="#1C0E04" stroke="rgba(201,168,76,0.28)" stroke-width="0.6"/>
+            <rect x="140" y="113" width="80" height="28" fill="#1C0E04"/>
+            <line x1="180" y1="62" x2="180" y2="78" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+            <circle cx="180" cy="60" r="4" fill="rgba(201,168,76,0.65)"/>
+            <ellipse cx="120" cy="136" rx="21" ry="22" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <ellipse cx="240" cy="136" rx="21" ry="22" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <rect x="99" y="141" width="162" height="85" fill="#1C0E04"/>
+            <path d="M153 226 L153 188 Q180 168 207 188 L207 226 Z" fill="#0A0502"/>
+            <path d="M111 226 L111 200 Q128 188 145 200 L145 226 Z" fill="#0A0502"/>
+            <path d="M215 226 L215 200 Q232 188 249 200 L249 226 Z" fill="#0A0502"/>
+            <rect x="50" y="148" width="17" height="78" fill="#1C0E04"/>
+            <ellipse cx="58" cy="146" rx="9" ry="15" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <circle cx="58" cy="131" r="2.5" fill="rgba(201,168,76,0.5)"/>
+            <rect x="293" y="148" width="17" height="78" fill="#1C0E04"/>
+            <ellipse cx="301" cy="146" rx="9" ry="15" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <circle cx="301" cy="131" r="2.5" fill="rgba(201,168,76,0.5)"/>
+            <rect x="60" y="224" width="240" height="10" fill="#2C1408"/>
+            <ellipse cx="180" cy="235" rx="130" ry="5" fill="rgba(201,168,76,0.07)"/>
+        </svg>
+    </div>
+
+    <!-- ══ QUTUB MINAR ══ -->
+    <div class="mon" id="m-qutub">
+        <svg width="100" height="240" viewBox="0 0 100 240" fill="none">
+            <path d="M38 240 L38 205 L32 165 L29 125 L32 85 L37 48 L43 18 L50 0 L57 18 L63 48 L68 85 L71 125 L68 165 L62 205 L62 240 Z" fill="#1C0E04" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+            <rect x="27" y="182" width="46" height="5" rx="1" fill="#2C1A08"/>
+            <rect x="25" y="142" width="50" height="5" rx="1" fill="#2C1A08"/>
+            <rect x="28" y="104" width="44" height="4" rx="1" fill="#2C1A08"/>
+            <rect x="31" y="68"  width="38" height="4" rx="1" fill="#2C1A08"/>
+            <ellipse cx="50" cy="4" rx="6" ry="7" fill="#1C0E04" stroke="rgba(201,168,76,0.4)" stroke-width="0.5"/>
+            <circle cx="50" cy="-2" r="2" fill="rgba(201,168,76,0.55)"/>
+            <rect x="20" y="237" width="60" height="6" fill="#2C1408"/>
+            <ellipse cx="50" cy="242" rx="38" ry="4" fill="rgba(201,168,76,0.06)"/>
+        </svg>
+    </div>
+
+    <!-- ══ SANCHI STUPA ══ -->
+    <div class="mon" id="m-stupa">
+        <svg width="190" height="170" viewBox="0 0 190 170" fill="none">
+            <ellipse cx="95" cy="96" rx="76" ry="64" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <rect x="78" y="36" width="34" height="18" fill="#1C0E04" stroke="rgba(201,168,76,0.28)" stroke-width="0.5"/>
+            <line x1="95" y1="36" x2="95" y2="10" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+            <ellipse cx="95" cy="22" rx="13" ry="3" fill="none" stroke="rgba(201,168,76,0.38)" stroke-width="1"/>
+            <ellipse cx="95" cy="16" rx="9"  ry="2.5" fill="none" stroke="rgba(201,168,76,0.32)" stroke-width="1"/>
+            <ellipse cx="95" cy="11" rx="5"  ry="2"   fill="none" stroke="rgba(201,168,76,0.28)" stroke-width="1"/>
+            <rect x="18"  y="152" width="154" height="12" fill="#2C1408"/>
+            <rect x="8"   y="126" width="6"   height="30" fill="#2C1408"/>
+            <rect x="176" y="126" width="6"   height="30" fill="#2C1408"/>
+            <ellipse cx="95" cy="163" rx="76" ry="5" fill="rgba(201,168,76,0.06)"/>
+        </svg>
+    </div>
+
+    <!-- ══ DRAVIDIAN GOPURAM ══ -->
+    <div class="mon" id="m-gopura">
+        <svg width="130" height="210" viewBox="0 0 130 210" fill="none">
+            <path d="M25 210 L25 172 L16 148 L12 118 L15 90 L20 65 L27 42 L36 22 L50 8 L65 2 L80 8 L94 22 L103 42 L110 65 L115 90 L118 118 L114 148 L105 172 L105 210 Z" fill="#1C0E04" stroke="rgba(201,168,76,0.14)" stroke-width="0.5"/>
+            <rect x="14"  y="168" width="102" height="5" fill="#2C1408"/>
+            <rect x="18"  y="144" width="94"  height="5" fill="#2C1408"/>
+            <rect x="22"  y="120" width="86"  height="4" fill="#2C1408"/>
+            <rect x="26"  y="98"  width="78"  height="4" fill="#2C1408"/>
+            <rect x="30"  y="78"  width="70"  height="4" fill="#2C1408"/>
+            <rect x="34"  y="60"  width="62"  height="3" fill="#2C1408"/>
+            <rect x="38"  y="44"  width="54"  height="3" fill="#2C1408"/>
+            <ellipse cx="65" cy="6" rx="10" ry="8" fill="#1C0E04" stroke="rgba(201,168,76,0.4)" stroke-width="0.5"/>
+            <circle cx="65" cy="-1" r="2.5" fill="rgba(201,168,76,0.6)"/>
+            <path d="M44 210 L44 188 Q65 176 86 188 L86 210 Z" fill="#0A0502"/>
+            <rect x="20" y="208" width="90" height="5" fill="#2C1408"/>
+            <ellipse cx="65" cy="213" rx="52" ry="4" fill="rgba(201,168,76,0.06)"/>
+        </svg>
+    </div>
+
+    <!-- ══ ASHOKA PILLAR ══ -->
+    <div class="mon" id="m-pillar">
+        <svg width="72" height="210" viewBox="0 0 72 210" fill="none">
+            <path d="M27 210 L27 76 L25 38 L29 10 L36 0 L43 10 L47 38 L45 76 L45 210 Z" fill="#1C0E04" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+            <ellipse cx="36" cy="12" rx="19" ry="9" fill="#2C1408" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+            <ellipse cx="36" cy="4"  rx="11" ry="7" fill="#1C0E04" stroke="rgba(201,168,76,0.38)" stroke-width="0.5"/>
+            <circle  cx="36" cy="-1" r="4.5" fill="#1C0E04" stroke="rgba(201,168,76,0.32)" stroke-width="0.5"/>
+            <rect x="19" y="20" width="34" height="5" rx="2" fill="#2C1408" stroke="rgba(201,168,76,0.22)" stroke-width="0.4"/>
+            <rect x="16" y="206" width="40" height="6" fill="#2C1408"/>
+            <ellipse cx="36" cy="211" rx="28" ry="4" fill="rgba(201,168,76,0.06)"/>
+        </svg>
+    </div>
+
+    <!-- TEXT -->
+    <div id="text-layer">
+        <p id="preText">— Bharat Ki Dharohar —</p>
+        <h1 id="mainTitle">GLIMPSES<br>OF THE <span class="g">PAST</span></h1>
+        <div id="titleRule"></div>
+        <p id="subText">Dynasties &nbsp;·&nbsp; Universities &nbsp;·&nbsp; Civilisations</p>
+    </div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <p class="ldr-label">Unveiling Ancient India</p>
+        <div class="ldr-track"><div class="ldr-fill" id="ldrFill"></div></div>
+        <p class="ldr-pct" id="ldrPct">0%</p>
+    </div>
+
+    <!-- ENGAGE -->
+    <button id="engageBtn">Engage</button>
+
+    <!-- OVERLAY -->
+    <div id="overlay"></div>
+
+    <!-- ══ GSAP from CDN — fallback inline mini-animator if CDN fails ══ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script>
+    (function () {
+
+        /* ── if GSAP didn't load, use a tiny fallback ── */
+        if (typeof gsap === "undefined") {
+            window.gsap = {
+                to: function(sel, opts) {
+                    const els = typeof sel === "string"
+                        ? document.querySelectorAll(sel)
+                        : [sel];
+                    const delay = (opts.delay || 0) * 1000;
+                    setTimeout(() => {
+                        els.forEach(el => {
+                            if (!el) return;
+                            el.style.transition = `all ${opts.duration || 0.5}s ease`;
+                            if (opts.opacity !== undefined) el.style.opacity = opts.opacity;
+                            if (opts.width    !== undefined) el.style.width = opts.width;
+                        });
+                    }, delay);
+                },
+                fromTo: function(sel, from, to) {
+                    const els = typeof sel === "string"
+                        ? document.querySelectorAll(sel)
+                        : [sel];
+                    els.forEach(el => {
+                        if (!el) return;
+                        if (from.opacity !== undefined) el.style.opacity = from.opacity;
+                        if (from.y !== undefined) el.style.transform = `translateY(${from.y}px)`;
+                    });
+                    this.to(sel, to);
+                },
+                timeline: function() { return this; },
+                set: function() {}
+            };
+        }
+
+        /* ── STARS ── */
+        const starsEl = document.getElementById("stars");
+        for (let i = 0; i < 130; i++) {
+            const s = document.createElement("div");
+            s.className = "star";
+            const sz = Math.random() * 2 + 0.5;
+            s.style.cssText = `
+                left:${Math.random()*100}%;
+                top:${Math.random()*58}%;
+                width:${sz}px; height:${sz}px;
+                opacity:${Math.random()*0.6+0.1};
+                animation: twk ${Math.random()*3+2}s ease-in-out infinite;
+                animation-delay:${Math.random()*4}s;
+            `;
+            starsEl.appendChild(s);
+        }
+
+        /* ── PARTICLES ── */
+        const partEl = document.getElementById("particles");
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement("div");
+            p.className = "pt";
+            p.style.cssText = `
+                left:${Math.random()*100}%;
+                bottom:${28+Math.random()*18}%;
+                opacity:0;
+                animation: ptup ${Math.random()*4+3}s ease-in infinite;
+                animation-delay:${Math.random()*6}s;
+            `;
+            partEl.appendChild(p);
+        }
+
+        /* inject star + particle keyframes */
+        const kf = document.createElement("style");
+        kf.textContent = `
+            @keyframes twk {
+                0%,100% { opacity: inherit; }
+                50% { opacity: 0.05; }
+            }
+            @keyframes ptup {
+                0%   { transform: translateY(0) translateX(0); opacity:0; }
+                10%  { opacity: 0.3; }
+                90%  { opacity: 0.3; }
+                100% { transform: translateY(-100px) translateX(${(Math.random()-0.5)*40}px); opacity:0; }
+            }
+        `;
+        document.head.appendChild(kf);
+
+        /* ── MASTER SEQUENCE ── */
+        function seq(fn, ms) { setTimeout(fn, ms); }
+
+        function fadeTo(id, opacity, dur, delay) {
+            seq(() => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.transition = `opacity ${dur}ms ease`;
+                el.style.opacity = opacity;
+            }, delay);
+        }
+
+        function riseIn(id, dur, delay) {
+            seq(() => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.transition = `opacity ${dur}ms cubic-bezier(.2,0,.1,1), transform ${dur}ms cubic-bezier(.2,0,.1,1)`;
+                el.style.opacity = "1";
+                el.style.transform = el.id === "m-taj" ? "translateX(-50%) translateY(0)" : "translateY(0)";
+            }, delay);
+        }
+
+        /* set monuments to risen-from-below state */
+        document.querySelectorAll(".mon").forEach(m => {
+            const isTaj = m.id === "m-taj";
+            m.style.transform = isTaj ? "translateX(-50%) translateY(280px)" : "translateY(280px)";
+        });
+
+        /* 0ms  — sky */
+        fadeTo("sky",     1, 1400, 0);
+        fadeTo("stars",   1, 1800, 300);
+        fadeTo("ground",  1, 1400, 500);
+        fadeTo("horizon", 1, 1800, 800);
+
+        /* 1000ms — monuments rise */
+        riseIn("m-taj",    2000, 1000);
+        riseIn("m-qutub",  1800, 1250);
+        riseIn("m-stupa",  1800, 1450);
+        riseIn("m-gopura", 1600, 1650);
+        riseIn("m-pillar", 1600, 1850);
+
+        /* 2400ms — text floats in */
+        fadeTo("preText",   1, 1100, 2400);
+        fadeTo("mainTitle", 1, 1500, 2900);
+
+        seq(() => {
+            const r = document.getElementById("titleRule");
+            if (!r) return;
+            r.style.transition = "width 1s ease, opacity 0.6s ease";
+            r.style.opacity = "1";
+            r.style.width   = "240px";
+        }, 3600);
+
+        fadeTo("subText", 1, 1000, 4000);
+
+        /* 4500ms — loader */
+        fadeTo("loader", 1, 600, 4500);
+
+        seq(() => {
+            let pct = 0;
+            const fill  = document.getElementById("ldrFill");
+            const pctEl = document.getElementById("ldrPct");
+            if (!fill || !pctEl) return;
+
+            const iv = setInterval(() => {
+                const step = pct < 55 ? Math.random()*4+2
+                           : pct < 82 ? Math.random()*2+1
+                           :            Math.random()*0.7+0.2;
+                pct = Math.min(100, pct + step);
+                fill.style.width = pct + "%";
+                pctEl.textContent = Math.floor(pct) + "%";
+                if (pct >= 100) {
+                    clearInterval(iv);
+                    showEngage();
+                }
+            }, 60);
+        }, 4500);
+
+        /* gentle monument float */
+        [["m-taj",2000],["m-qutub",1800],["m-stupa",2100],
+         ["m-gopura",1700],["m-pillar",1900]].forEach(([id, dur], i) => {
+            seq(() => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.animation = `mfloat${i} ${dur}ms ease-in-out infinite alternate`;
+                const kf2 = document.createElement("style");
+                kf2.textContent = `
+                    @keyframes mfloat${i} {
+                        from { transform: ${id==="m-taj"?"translateX(-50%) ":""}translateY(0); }
+                        to   { transform: ${id==="m-taj"?"translateX(-50%) ":""}translateY(-6px); }
+                    }`;
+                document.head.appendChild(kf2);
+            }, 5000 + i*200);
+        });
+
+        /* ── SHOW ENGAGE BUTTON ── */
+        function showEngage() {
+            const loader = document.getElementById("loader");
+            const btn    = document.getElementById("engageBtn");
+            if (!loader || !btn) return;
+
+            loader.style.transition = "opacity 0.5s ease";
+            loader.style.opacity = "0";
+
+            seq(() => {
+                loader.style.display = "none";
+                btn.style.pointerEvents = "all";
+                btn.style.transition = "opacity 0.7s ease, color 0.35s, border-color 0.35s, background 0.35s";
+                btn.style.opacity = "1";
+
+                /* pulse glow */
+                let bright = false;
+                setInterval(() => {
+                    btn.style.boxShadow = bright
+                        ? "0 0 20px rgba(201,168,76,0.2)"
+                        : "0 0 45px rgba(201,168,76,0.45), 0 0 90px rgba(201,168,76,0.15)";
+                    bright = !bright;
+                }, 1500);
+            }, 500);
+
+            btn.addEventListener("click", onEngage);
+        }
+
+        /* ── ENGAGE → ZOOM OUT → LOGIN ── */
+        function onEngage() {
+            const btn     = document.getElementById("engageBtn");
+            const overlay = document.getElementById("overlay");
+            btn.style.pointerEvents = "none";
+
+            /* zoom scene out */
+            ["sky","stars","ground","horizon","particles",
+             "m-taj","m-qutub","m-stupa","m-gopura","m-pillar",
+             "text-layer"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.transition = "transform 1.4s cubic-bezier(.6,0,.8,1), opacity 1.2s ease";
+                el.style.transform  = (id === "m-taj"
+                    ? "translateX(-50%) scale(0.5)"
+                    : "scale(0.5)");
+                el.style.opacity = "0";
+            });
+
+            btn.style.transition = "opacity 0.3s";
+            btn.style.opacity = "0";
+
+            /* overlay fades in */
+            seq(() => {
+                overlay.style.transition = "opacity 0.7s ease";
+                overlay.style.opacity = "1";
+            }, 1000);
+
+            /* navigate */
+            seq(() => {
+                window.location.href = "login.html";
+            }, 1800);
+        }
+
+    })();
+    </script>
+</body>
+</html>

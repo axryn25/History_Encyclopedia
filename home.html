@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glimpses of the Past — Home</title>
+    <link rel="stylesheet" href="theme.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+
+        /* ══ HERO ══ */
+        .site-header { height: 320px; }
+
+        /* ══ INTRO ══ */
+        .intro {
+            text-align: center;
+            padding: 52px 20px 36px;
+        }
+        .intro p {
+            font-family: 'IM Fell English', serif; font-style: italic;
+            color: var(--parchment); font-size: clamp(0.95rem, 2vw, 1.2rem);
+            letter-spacing: 1px; opacity: 0.85;
+        }
+
+        /* ══ THREE-PANEL SPLIT ══ */
+        .split {
+            display: flex;
+            height: 500px;
+        }
+
+        .panel {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 1px solid rgba(201,168,76,0.1);
+        }
+        .panel:last-child { border-right: none; }
+
+        /* Gold top-border sweep on hover */
+        .panel::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0); transition: transform 0.5s ease;
+            z-index: 3;
+        }
+        .panel:hover::after { transform: scaleX(1); }
+
+        /* Overlay darkens at rest, lightens on hover */
+        .panel-overlay {
+            position: absolute; inset: 0;
+            background: rgba(20, 10, 3, 0.52);
+            transition: background 0.55s ease;
+            z-index: 1;
+        }
+        .panel:hover .panel-overlay { background: rgba(20, 10, 3, 0.22); }
+
+        /* Background images */
+        .panel-bg {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+            filter: sepia(20%) contrast(1.05);
+        }
+        .panel:hover .panel-bg { transform: scale(1.04); }
+
+        .panel-dynasties    .panel-bg { background-image: url("dynasties.png"); background-position: center center; }
+        .panel-universities .panel-bg { background-image: url("universities.png"); background-position: center center; }
+        .panel-civilisation .panel-bg { background-image: url("civillisation.png"); background-position: center center; }
+
+        /* Hover expand */
+        .panel:hover { flex: 2.3; }
+
+        /* Content pinned to bottom */
+        .panel-content {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 0 28px 32px;
+            background: linear-gradient(transparent, rgba(20,10,3,0.94) 55%);
+            text-align: center; z-index: 2;
+            transform: translateY(8px);
+            transition: transform 0.5s ease;
+        }
+        .panel:hover .panel-content { transform: translateY(0); }
+
+        .panel-num {
+            font-family: 'Cinzel', serif; font-size: 0.58rem;
+            letter-spacing: 5px; color: var(--gold); opacity: 0.65;
+            display: block; margin-bottom: 8px;
+        }
+
+        .panel h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(0.85rem, 1.8vw, 1.25rem);
+            color: var(--ivory); letter-spacing: 3px; margin-bottom: 10px;
+            transition: letter-spacing 0.4s ease;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+        .panel:hover h2 { letter-spacing: 5px; }
+
+        .panel p {
+            font-family: 'IM Fell English', serif; font-style: italic;
+            font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+            color: var(--parchment); line-height: 1.6;
+            opacity: 0; transition: opacity 0.4s ease 0.1s;
+            margin-bottom: 18px;
+        }
+        .panel:hover p { opacity: 0.88; }
+
+        .explore-btn {
+            display: inline-block; padding: 9px 28px;
+            border: 1px solid var(--gold); color: var(--gold-light);
+            font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 4px;
+            text-transform: uppercase; background: rgba(20,10,3,0.55);
+            cursor: pointer; opacity: 0; transform: translateY(6px);
+            transition: all 0.4s ease 0.12s;
+            position: relative; overflow: hidden;
+        }
+        .explore-btn::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.18), transparent);
+            transform: translateX(-100%); transition: transform 0.5s ease;
+        }
+        .panel:hover .explore-btn::before { transform: translateX(100%); }
+        .panel:hover .explore-btn { opacity: 1; transform: translateY(0); }
+        .explore-btn:hover { background: rgba(201,168,76,0.14); box-shadow: 0 0 22px var(--glow); color: var(--ivory); }
+
+        /* ══ QUOTE ══ */
+        .quote-section {
+            padding: 80px 20px 72px;
+            text-align: center;
+            position: relative;
+        }
+        .quote-section::before {
+            content: ''; position: absolute; top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 1px; height: 48px;
+            background: linear-gradient(transparent, var(--gold-dark));
+        }
+        blockquote {
+            font-family: 'IM Fell English', serif; font-style: italic;
+            font-size: clamp(0.95rem, 2vw, 1.3rem);
+            color: var(--parchment); max-width: 660px;
+            margin: 0 auto 14px; line-height: 1.85; opacity: 0.78;
+        }
+        blockquote::before { content: '\201C'; color: var(--gold); font-size: 2rem; line-height: 0; vertical-align: -0.45rem; margin-right: 3px; }
+        blockquote::after  { content: '\201D'; color: var(--gold); font-size: 2rem; line-height: 0; vertical-align: -0.45rem; margin-left: 3px; }
+        .quote-attr {
+            font-family: 'Cinzel', serif; font-size: 0.62rem;
+            letter-spacing: 4px; color: var(--gold-dark); text-transform: uppercase;
+        }
+
+        /* initial opacity for animation */
+        .header-content, .intro, .panel, .quote-section, .site-footer { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="curtain" id="curtain"></div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <h1 class="site-title">GLIMPSES OF THE <span>PAST</span></h1>
+            <div class="header-rule"></div>
+            <nav class="site-nav">
+                    <a href="home.html" class="active">Home</a>
+                    <div class="nav-dot"></div>
+                    <a href="about.html">About</a>
+                    <div class="nav-dot" id="navSignupDot"></div>
+                    <a href="signup.html" id="navSignup">Sign Up</a>
+                    <div class="nav-dot" id="navLoginDot"></div>
+                    <a href="login.html" id="navLogin">Log In</a>
+                    <div class="nav-dot" id="navProfileDot" style="display:none"></div>
+                    <a href="profile.html" id="navProfile" style="display:none">Profile</a>
+                    <div class="nav-dot" id="navLogoutDot" style="display:none"></div>
+                    <a href="#" id="navLogout" style="display:none">Log Out</a>
+                </nav>
+        </div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <p>Choose your path through the annals of ancient India</p>
+        <div class="ornament"><span class="ornament-symbol">✦ ✦ ✦</span></div>
+    </section>
+
+    <!-- THREE PANELS -->
+    <section class="split">
+
+        <div class="panel panel-dynasties" data-target="dynasties/dynasties.html">
+            <div class="panel-bg"></div>
+            <div class="panel-overlay"></div>
+            <div class="panel-content">
+                <span class="panel-num">I</span>
+                <h2>Dynasties & Empires</h2>
+                <p>From the Mauryas to the Guptas —<br>conquerors, kings and great empires</p>
+                <span class="explore-btn">Explore</span>
+            </div>
+        </div>
+
+        <div class="panel panel-universities" data-target="project2/index.html">
+            <div class="panel-bg"></div>
+            <div class="panel-overlay"></div>
+            <div class="panel-content">
+                <span class="panel-num">II</span>
+                <h2>Knowledge & Learning</h2>
+                <p>Nalanda, Takshashila, Vikramashila —<br>the world's first seats of wisdom</p>
+                <span class="explore-btn">Explore</span>
+            </div>
+        </div>
+
+        <div class="panel panel-civilisation" data-target="civilisation/index.html">
+            <div class="panel-bg"></div>
+            <div class="panel-overlay"></div>
+            <div class="panel-content">
+                <span class="panel-num">III</span>
+                <h2>Ancient Civilisations</h2>
+                <p>Indus Valley, Vedic India, Harappa —<br>the cradle of a timeless heritage</p>
+                <span class="explore-btn">Explore</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <blockquote>India is the cradle of the human race, the birthplace of human speech, the mother of history, the grandmother of legend</blockquote>
+        <p class="quote-attr">— Mark Twain</p>
+    </section>
+
+    <footer class="site-footer">
+        <p>Glimpses of the Past &nbsp;·&nbsp; Ancient India Heritage Archive</p>
+    </footer>
+
+    <script>
+        // Reveal curtain
+        gsap.set("#curtain", { y: 0 });
+        gsap.to("#curtain", { y: "-100%", duration: 0.9, ease: "power3.inOut", delay: 0.1,
+            onComplete: () => document.getElementById("curtain").style.pointerEvents = "none"
+        });
+
+        // Stagger page elements in
+        gsap.to(".header-content", { opacity: 1, y: 0, duration: 1.1, delay: 0.4, ease: "power3.out" });
+        gsap.to(".intro",          { opacity: 1,        duration: 0.9, delay: 0.7, ease: "power2.out" });
+        gsap.to(".panel",          { opacity: 1,        duration: 0.9, delay: 0.9, stagger: 0.14, ease: "power2.out" });
+        gsap.to(".quote-section",  { opacity: 1,        duration: 0.9, delay: 1.3, ease: "power2.out" });
+        gsap.to(".site-footer",    { opacity: 1,        duration: 0.9, delay: 1.5, ease: "power2.out" });
+
+        function goTo(url) {
+            const c = document.getElementById("curtain");
+            c.style.pointerEvents = "all";
+            gsap.to(c, { y: 0, duration: 0.75, ease: "power3.inOut",
+                onComplete: () => { window.location.href = url; }
+            });
+        }
+    </script>
+<script type="module" src="pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════
+   GLIMPSES OF THE PAST — Shared Theme
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --gold:        #C9A84C;
+    --gold-light:  #E8C97A;
+    --gold-dark:   #8B6914;
+    --ivory:       #F5ECD7;
+    --parchment:   #DEC99A;
+    --brown-deep:  #1A0E05;
+    --brown-mid:   #3B2008;
+    --brown-light: #5C3317;
+    --glow:        rgba(201, 168, 76, 0.32);
+    --border:      rgba(201, 168, 76, 0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--brown-deep);
+    font-family: 'IM Fell English', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.45;
+}
+
+/* ── CURTAIN TRANSITION ── */
+.curtain {
+    position: fixed;
+    inset: 0;
+    background: var(--brown-deep);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* ══════════════════════════════
+   SHARED HEADER / HERO
+══════════════════════════════ */
+.site-header {
+    position: relative;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.site-header .header-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(26,14,5,0.4), rgba(26,14,5,0.65)),
+        url("Background.png");
+    background-size: cover;
+    background-position: center;
+    filter: sepia(25%) contrast(1.05);
+    transform: scale(1.04);
+    transition: transform 10s ease;
+}
+.site-header:hover .header-bg { transform: scale(1.0); }
+
+.site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, var(--brown-deep));
+    z-index: 2;
+}
+
+.header-content {
+    position: relative;
+    z-index: 3;
+}
+
+.site-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--ivory);
+    letter-spacing: 7px;
+    text-shadow: 0 0 50px var(--glow), 0 2px 10px rgba(0,0,0,0.95);
+}
+
+.site-title span { color: var(--gold-light); }
+
+.header-rule {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto;
+}
+
+/* ── NAVIGATION ── */
+.site-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.site-nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--parchment);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--gold-light);
+    border-color: var(--border);
+    letter-spacing: 4px;
+}
+
+.nav-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold-dark);
+    opacity: 0.5;
+}
+
+/* ══════════════════════════════
+   SHARED FOOTER
+══════════════════════════════ */
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.site-footer p {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 3px;
+    color: rgba(201,168,76,0.28);
+    text-transform: uppercase;
+}
+
+/* ══════════════════════════════
+   ORNAMENT DIVIDER
+══════════════════════════════ */
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.ornament::before,
+.ornament::after {
+    content: '';
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark));
+}
+
+.ornament::after {
+    background: linear-gradient(90deg, var(--gold-dark), transparent);
+}
+
+.ornament-symbol {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+}
+
+/* ══════════════════════════════
+   GSAP INITIAL STATES
+══════════════════════════════ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Glimpses of the Past</title>
+    <link rel="stylesheet" href="theme.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        .page-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* ══ ABOUT CONTENT ══ */
+        .about-section {
+            flex: 1;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 72px 32px 80px;
+            width: 100%;
+        }
+
+        .section-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.1rem, 3vw, 1.7rem);
+            color: var(--ivory);
+            letter-spacing: 5px;
+            text-align: center;
+            margin-bottom: 10px;
+            opacity: 0;
+        }
+
+        .about-section > .ornament { margin-bottom: 36px; opacity: 0; }
+
+        .about-body {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+            color: var(--parchment);
+            line-height: 1.95;
+            margin-bottom: 28px;
+            /* FIX: removed duplicate conflicting opacity rules.
+               Was: opacity: 0.82 then opacity: 0 (the second one silently won,
+               meaning GSAP couldn't animate it visible after page load).
+               Now: single opacity: 0 for GSAP to animate in correctly. */
+            opacity: 0;
+        }
+
+        /* ── Team section ── */
+        .team-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 0.68rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-align: center;
+            margin: 52px 0 28px;
+            opacity: 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            opacity: 0;
+        }
+
+        .team-card {
+            background: linear-gradient(145deg, rgba(59,32,8,0.5), rgba(26,14,5,0.75));
+            border: 1px solid var(--border);
+            padding: 22px 24px;
+            position: relative;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .team-card:hover {
+            border-color: rgba(201,168,76,0.35);
+            box-shadow: 0 0 24px rgba(201,168,76,0.08);
+        }
+        .team-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+            transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .team-card:hover::before { transform: scaleX(1); }
+
+        .team-role {
+            font-family: 'Cinzel', serif;
+            font-size: 0.58rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.65;
+            margin-bottom: 6px;
+        }
+        .team-name {
+            font-family: 'IM Fell English', serif;
+            font-size: 1rem;
+            color: var(--ivory);
+            letter-spacing: 1px;
+        }
+
+        /* Background image strip */
+        .about-image-strip {
+            width: 100%; height: 200px;
+            background-image:
+                linear-gradient(rgba(26,14,5,0.55), rgba(26,14,5,0.55)),
+                url("images.jpg");
+            background-size: cover;
+            background-position: center;
+            margin: 48px 0;
+            position: relative;
+            opacity: 0;
+        }
+        .about-image-strip::before,
+        .about-image-strip::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; height: 60px;
+        }
+        .about-image-strip::before { top: 0; background: linear-gradient(var(--brown-deep), transparent); }
+        .about-image-strip::after  { bottom: 0; background: linear-gradient(transparent, var(--brown-deep)); }
+
+        .header-content, .site-footer { opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="curtain" id="curtain"></div>
+    <div class="page-wrap">
+
+        <header class="site-header">
+            <div class="header-bg"></div>
+            <div class="header-content">
+                <h1 class="site-title">GLIMPSES OF THE <span>PAST</span></h1>
+                <div class="header-rule"></div>
+                <nav class="site-nav">
+                    <a href="home.html">Home</a>
+                    <div class="nav-dot"></div>
+                    <a href="about.html" class="active">About</a>
+                    <div class="nav-dot" id="navSignupDot"></div>
+                    <a href="signup.html" id="navSignup">Sign Up</a>
+                    <div class="nav-dot" id="navLoginDot"></div>
+                    <a href="login.html" id="navLogin">Log In</a>
+                    <div class="nav-dot" id="navProfileDot" style="display:none"></div>
+                    <a href="profile.html" id="navProfile" style="display:none">Profile</a>
+                    <div class="nav-dot" id="navLogoutDot" style="display:none"></div>
+                    <a href="#" id="navLogout" style="display:none">Log Out</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="about-section">
+
+            <h2 class="section-heading" id="aboutTitle">About This Archive</h2>
+            <div class="ornament" id="ornament1"><span class="ornament-symbol">✦ ✦ ✦</span></div>
+
+            <p class="about-body" id="para1">
+                This site aims to depict the essence of Indian heritage and its educational excellence spanning several millennia into the past. Although it does not encompass every fragment of India's vast history, it presents a meaningful glimpse into its rich and enduring legacy — from the ancient universities of Nalanda and Takshashila, to the mighty dynasties of the Mauryas and the Guptas, to the remarkable urban civilisation of the Indus Valley.
+            </p>
+
+            <p class="about-body" id="para2">
+                We extend our heartfelt thanks to our teacher for giving us the opportunity to work together and bring this project to life. His support and guidance were instrumental throughout the process. We are equally grateful to our team members for their dedication, cooperation and shared effort in making this archive a reality.
+            </p>
+
+            <div class="about-image-strip" id="imageStrip"></div>
+
+            <p class="team-heading" id="teamHeading">— The Team —</p>
+
+            <div class="team-grid" id="teamGrid">
+                <div class="team-card">
+                    <p class="team-role">Cover Page</p>
+                    <p class="team-name">M. Vrishin Adithya</p>
+                </div>
+                <div class="team-card">
+                    <p class="team-role">Three Great Seats of Learning</p>
+                    <p class="team-name">M. HemaChandra</p>
+                </div>
+                <div class="team-card">
+                    <p class="team-role">Indus Valley Civilisation</p>
+                    <p class="team-name">Vamsi</p>
+                </div>
+                <div class="team-card">
+                    <p class="team-role">Dynasties</p>
+                    <p class="team-name">Radhakrishnan</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="site-footer">
+            <p>Glimpses of the Past &nbsp;·&nbsp; Ancient India Heritage Archive</p>
+        </footer>
+    </div>
+
+    <!-- FIX: was src="js/pages.js" — file lives at root, not in a js/ subfolder -->
+    <script type="module" src="pages.js"></script>
+</body>
+</html>
